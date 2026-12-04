@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordlink — Chain the Letters</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' font-weight='bold' fill='%23f2a007'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>WORDLINK</h1>
+      <p>Chain the letters &middot; every word holds the golden letter</p>
+    </div>
+    <div class="rounds" id="rounds" aria-label="rounds"></div>
+    <div class="timer-wrap">
+      <div class="timer-label"><span id="timer-text">75s</span><span>ROUND <b id="round-num">1</b> / 3</span></div>
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="score">
+    <div class="stat"><span class="stat-num" id="stat-score">0</span><span class="stat-label">SCORE</span></div>
+    <div class="stat"><span class="stat-num" id="stat-words">0</span><span class="stat-label">WORDS FOUND</span></div>
+    <div class="stat"><span class="stat-num" id="stat-chain">0</span><span class="stat-label">CHAIN</span></div>
+    <div class="stat"><span class="stat-num" id="stat-best">0</span><span class="stat-label">BEST SCORE</span></div>
+  </section>
+
+  <main>
+    <section class="board-wrap">
+      <div class="word-line"><span class="word-label">YOUR WORD</span><span id="current-word" class="current-word">&nbsp;</span></div>
+      <div class="grid" id="grid" role="grid" aria-label="letter grid"></div>
+      <div class="message" id="message">Press START and spell your first word.</div>
+      <div class="controls">
+        <button id="btn-submit" class="btn primary">Submit word &#9166;</button>
+        <button id="btn-clear" class="btn">Clear</button>
+        <button id="btn-shuffle" class="btn">Shuffle <span id="shuffle-left">(3)</span></button>
+        <button id="btn-hint" class="btn">Hint &minus;15 <span id="hint-left">(2)</span></button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card golden-card">
+        <span class="card-label">GOLDEN LETTER &mdash; EVERY WORD MUST HOLD IT</span>
+        <span class="golden-letter" id="golden-letter">E</span>
+      </div>
+      <div class="card chain-card">
+        <span class="card-label">THE CHAIN &mdash; NEXT WORD MUST START WITH</span>
+        <span class="chain-letter" id="chain-letter">ANY LETTER</span>
+        <span class="chain-note" id="chain-note">First word is free &mdash; then each word starts with the last letter of the one before it.</span>
+      </div>
+      <div class="card found-card">
+        <span class="card-label">WORDS YOU FOUND</span>
+        <ol id="found-list" class="found-list"><li class="empty">No words yet &mdash; spell one!</li></ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="how-strip">
+    <span><b>1</b> Tap neighbouring tiles to spell a word (3&ndash;8 letters).</span>
+    <span><b>2</b> It must hold the golden letter.</span>
+    <span><b>3</b> Then chain on: each new word starts with the last letter of the last one.</span>
+    <span><b>&starf;</b> Star tiles double a word. Longer words pay more.</span>
+  </footer>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h2>WORDLINK</h2>
+    <p class="tagline">Chain the letters &middot; every word holds the golden letter</p>
+    <div class="big-numbers">
+      <div><b>3</b><span>rounds</span></div>
+      <div><b>75s</b><span>per round</span></div>
+      <div><b>1</b><span>golden letter</span></div>
+      <div><b>2,086</b><span>words to find</span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Spell it.</b> Tap neighbouring tiles (or type the letters) to spell a word of 3&ndash;8 letters, then Submit.</div>
+      <div class="rule"><b>Hold the gold.</b> Every word must contain the round&rsquo;s golden letter, shown big on the right.</div>
+      <div class="rule"><b>Chain it.</b> After your first word, each new word must start with the last letter of the word before it. Break the chain and it resets.</div>
+      <div class="rule"><b>Score it.</b> Longer words pay more, star tiles double a word, and every chained word adds a growing bonus.</div>
+    </div>
+    <p class="controls-line">Mouse: click tiles &middot; Keyboard: type letters, Enter submits, Backspace undoes, Esc clears &middot; Shuffle and Hint are limited each round.</p>
+    <button id="btn-start" class="btn primary big">Start playing</button>
+    <p class="best-line">Best score: <b id="title-best">0</b></p>
+  </div>
+</div>
+
+<div id="over-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>TIME&rsquo;S UP!</h2>
+    <p class="tagline">Three rounds, one chain &mdash; here is how it went.</p>
+    <div class="big-numbers">
+      <div><b id="final-score">0</b><span>total score</span></div>
+      <div><b id="final-words">0</b><span>words found</span></div>
+      <div><b id="final-longest">&mdash;</b><span>longest word</span></div>
+      <div><b id="final-chain">0</b><span>best chain</span></div>
+    </div>
+    <p class="controls-line" id="final-accuracy">Accuracy: 100% &middot; Best score: 0</p>
+    <button id="btn-again" class="btn primary big">Play again</button>
+  </div>
+</div>
+
+<div id="status" class="sr-only" aria-live="polite"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
